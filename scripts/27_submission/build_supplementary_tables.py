@@ -1,4 +1,4 @@
-"""Build Supplementary Tables S1-S12 as one .xlsx file each (at most 2 MB per
+"""Build Supplementary Tables S1-S13 for the submission as one .xlsx file each (journal limit 2 MB per
 file) from existing result files (no recomputation). Numbers are rounded to 4 significant digits.
 Requires openpyxl (miniconda base python). Usage: python build_supplementary_tables.py <out dir>
 """
@@ -58,6 +58,12 @@ TABLES = {
     'S12': {'summary_by_modality': T / 'compounds_modality_summary.csv',
             'named_compounds': T / 'compounds_named.csv',
             'glycosylation_inhibitors': T / 'glycosylation_inhibitors_pubchem.csv'},
+    'S13': {'channel_correlation': R / '29_wga_phalloidin/channel_correlation.csv',
+            'glycogene_enrichment': R / '29_wga_phalloidin/glycogene_enrichment.csv',
+            'jump_sign_concordance': R / '29_wga_phalloidin/jump_sign_concordance.csv',
+            'gene_effects_A549': R / '29_wga_phalloidin/gene_effects_A549.csv',
+            'gene_effects_HeLa_DMEM': R / '29_wga_phalloidin/gene_effects_HeLa_DMEM.csv',
+            'gene_effects_HeLa_HPLM': R / '29_wga_phalloidin/gene_effects_HeLa_HPLM.csv'},
 }
 
 
@@ -71,6 +77,8 @@ def main(out):
                 df = pd.read_csv(p)
                 if name == 'S9' and sh == 'go_bp_all':  # keep the file under 2 MB: terms with unadjusted P < 0.05
                     df = df[df.pvalue < 0.05]
+                if name == 'S13' and sh.startswith('gene_effects'):  # glycogenes only, as elsewhere in the study
+                    df = df[df.glycogene]
                 rd(df).to_excel(w, sheet_name=sh[:31], index=False)
         print(name, f.stat().st_size // 1024, 'KB', '(over 2 MB!)' if f.stat().st_size > 2_000_000 else '')
 

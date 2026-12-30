@@ -41,7 +41,8 @@ scripts/
   24_periscope/                                 comparison with PERISCOPE and Tsui et al.
   25_images/                                    representative images and their quantification
   26_compounds/                                 compound perturbations
-  27_submission/                                Supplementary Tables S1-S12
+  27_submission/                                Supplementary Tables S1-S13
+  29_wga_phalloidin/                            WGA vs phalloidin in PERISCOPE, separating the AGP channel
 inputs/lectin_gene_sets.csv                     hand-curated lectin gene sets
 environment.yml                                 conda environment
 ```
